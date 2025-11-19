@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Application Météo</title>
+    <title>Ma Météo</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🌤️ Application Météo</h1>
+            <h1>🌤️ Ma Météo</h1>
             <p class="subtitle">Découvrez la météo de votre ville</p>
         </header>
 
@@ -63,6 +63,45 @@
                 <div class="detail-item">
                     <span class="detail-label">Pression</span>
                     <span id="pressure" class="detail-value"></span>
+                </div>
+            </div>
+        </div>
+
+        <div id="forecastInfo" class="forecast-info" style="display: none;">
+            <h3 class="forecast-title">📅 Prévisions pour demain</h3>
+            <div class="forecast-card">
+                <div class="forecast-date">
+                    <span id="forecastDate"></span>
+                </div>
+                <div class="forecast-main">
+                    <div class="forecast-icon-container">
+                        <img id="forecastIcon" src="" alt="Icône météo">
+                    </div>
+                    <div class="forecast-temp">
+                        <span id="forecastTemp"></span>
+                        <span class="unit">°C</span>
+                    </div>
+                </div>
+                <div class="forecast-description">
+                    <p id="forecastDescription"></p>
+                </div>
+                <div class="forecast-details">
+                    <div class="forecast-detail-item">
+                        <span class="forecast-detail-label">Min</span>
+                        <span id="forecastTempMin" class="forecast-detail-value"></span>
+                    </div>
+                    <div class="forecast-detail-item">
+                        <span class="forecast-detail-label">Max</span>
+                        <span id="forecastTempMax" class="forecast-detail-value"></span>
+                    </div>
+                    <div class="forecast-detail-item">
+                        <span class="forecast-detail-label">Humidité</span>
+                        <span id="forecastHumidity" class="forecast-detail-value"></span>
+                    </div>
+                    <div class="forecast-detail-item">
+                        <span class="forecast-detail-label">Vent</span>
+                        <span id="forecastWind" class="forecast-detail-value"></span>
+                    </div>
                 </div>
             </div>
         </div>
