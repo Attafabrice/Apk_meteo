@@ -3,6 +3,86 @@ const API_KEY = 'fe6f06fb6c99cbc6730853977af5b1c4'; // Remplacez par votre clé 
 const API_URL = 'https://api.openweathermap.org/data/2.5/weather';
 const FORECAST_API_URL = 'https://api.openweathermap.org/data/2.5/forecast';
 
+// ============================================
+// SYSTÈME DE NOTIFICATIONS
+// ============================================
+
+// Conteneur pour les notifications
+const notificationContainer = document.getElementById('notificationContainer');
+
+// Fonction pour afficher une notification
+// type: 'success', 'error', 'info', 'warning'
+// title: titre de la notification
+// message: message de la notification
+// duration: durée d'affichage en millisecondes (par défaut 5000ms = 5 secondes)
+function showNotification(type, title, message, duration = 5000) {
+    // Créer l'élément de notification
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    
+    // Définir les icônes selon le type
+    const icons = {
+        success: '✅',
+        error: '❌',
+        info: 'ℹ️',
+        warning: '⚠️'
+    };
+    
+    // Créer le contenu HTML de la notification
+    notification.innerHTML = `
+        <div class="notification-icon">${icons[type] || 'ℹ️'}</div>
+        <div class="notification-content">
+            <div class="notification-title">${title}</div>
+            <div class="notification-message">${message}</div>
+        </div>
+        <button class="notification-close" aria-label="Fermer">×</button>
+        <div class="notification-progress"></div>
+    `;
+    
+    // Ajouter la notification au conteneur
+    notificationContainer.appendChild(notification);
+    
+    // Fonction pour fermer la notification
+    const closeNotification = () => {
+        notification.classList.add('slide-out');
+        // Attendre la fin de l'animation avant de supprimer l'élément
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.parentNode.removeChild(notification);
+            }
+        }, 300);
+    };
+    
+    // Ajouter l'événement de clic sur le bouton de fermeture
+    const closeButton = notification.querySelector('.notification-close');
+    closeButton.addEventListener('click', closeNotification);
+    
+    // Fermer automatiquement après la durée spécifiée
+    if (duration > 0) {
+        setTimeout(closeNotification, duration);
+    }
+    
+    // Retourner la fonction de fermeture pour pouvoir fermer manuellement si besoin
+    return closeNotification;
+}
+
+// Fonctions pratiques pour chaque type de notification
+function showSuccessNotification(title, message, duration = 5000) {
+    return showNotification('success', title, message, duration);
+}
+
+function showErrorNotification(title, message, duration = 5000) {
+    return showNotification('error', title, message, duration);
+}
+
+function showInfoNotification(title, message, duration = 5000) {
+    return showNotification('info', title, message, duration);
+}
+
+function showWarningNotification(title, message, duration = 5000) {
+    return showNotification('warning', title, message, duration);
+}
+
 // Éléments DOM
 const cityInput = document.getElementById('cityInput');
 const searchBtn = document.getElementById('searchBtn');
@@ -119,11 +199,24 @@ async function getWeatherData(city) {
         
         hideLoading();
         hideError();
+        
+        // Afficher une notification de succès
+        showSuccessNotification(
+            'Météo trouvée !', 
+            `Les données météo pour ${weatherData.name} ont été chargées avec succès.`
+        );
 
     } catch (error) {
         hideLoading();
         showError(error.message);
         forecastInfo.style.display = 'none';
+        
+        // Afficher une notification d'erreur
+        showErrorNotification(
+            'Erreur de recherche',
+            error.message
+        );
+        
         console.error('Erreur lors de la récupération des données météo:', error);
     } finally {
         searchBtn.disabled = false;
@@ -292,9 +385,13 @@ function searchWeather() {
 
     if (!city) {
         showError('Veuillez entrer le nom d\'une ville.');
+        showWarningNotification('Champ vide', 'Veuillez entrer le nom d\'une ville avant de rechercher.');
         return;
     }
 
+    // Afficher une notification d'information pendant le chargement
+    showInfoNotification('Recherche en cours', `Recherche de la météo pour ${city}...`, 2000);
+    
     getWeatherData(city);
 }
 
@@ -313,7 +410,18 @@ function init() {
     // Vérification de la clé API au chargement
     if (API_KEY === 'YOUR_API_KEY_HERE') {
         showError('⚠️ Veuillez configurer votre clé API OpenWeatherMap dans le fichier script.js (ligne 2)');
+        showWarningNotification(
+            'Configuration requise',
+            'Veuillez configurer votre clé API OpenWeatherMap dans le fichier script.js pour utiliser l\'application.'
+        );
         console.warn('Clé API non configurée. Veuillez obtenir une clé gratuite sur https://openweathermap.org/api');
+    } else {
+        // Afficher une notification de bienvenue si la clé API est configurée
+        showInfoNotification(
+            'Application prête',
+            'Entrez le nom d\'une ville pour commencer à consulter la météo.',
+            4000
+        );
     }
 }
 

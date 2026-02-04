@@ -14,6 +14,196 @@ body {
     padding: 20px;
 }
 
+/* Système de notifications */
+.notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.notification {
+    background: white;
+    border-radius: 10px;
+    padding: 15px 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    animation: slideInRight 0.3s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animation d'entrée de la notification */
+@keyframes slideInRight {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Animation de sortie de la notification */
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}
+
+.notification.slide-out {
+    animation: slideOutRight 0.3s ease-out forwards;
+}
+
+/* Barre de couleur à gauche pour indiquer le type */
+.notification::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+}
+
+/* Types de notifications avec leurs couleurs */
+.notification.success::before {
+    background-color: #4caf50;
+}
+
+.notification.error::before {
+    background-color: #f44336;
+}
+
+.notification.info::before {
+    background-color: #2196f3;
+}
+
+.notification.warning::before {
+    background-color: #ff9800;
+}
+
+/* Icône de la notification */
+.notification-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.notification.success .notification-icon {
+    color: #4caf50;
+}
+
+.notification.error .notification-icon {
+    color: #f44336;
+}
+
+.notification.info .notification-icon {
+    color: #2196f3;
+}
+
+.notification.warning .notification-icon {
+    color: #ff9800;
+}
+
+/* Contenu de la notification */
+.notification-content {
+    flex: 1;
+}
+
+.notification-title {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+    font-size: 1em;
+}
+
+.notification-message {
+    color: #666;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+/* Bouton de fermeture */
+.notification-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #999;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.notification-close:hover {
+    color: #333;
+}
+
+/* Barre de progression pour l'auto-fermeture */
+.notification-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background-color: rgba(0, 0, 0, 0.1);
+    animation: progressBar 5s linear forwards;
+}
+
+.notification.success .notification-progress {
+    background-color: rgba(76, 175, 80, 0.3);
+}
+
+.notification.error .notification-progress {
+    background-color: rgba(244, 67, 54, 0.3);
+}
+
+.notification.info .notification-progress {
+    background-color: rgba(33, 150, 243, 0.3);
+}
+
+.notification.warning .notification-progress {
+    background-color: rgba(255, 152, 0, 0.3);
+}
+
+@keyframes progressBar {
+    from {
+        width: 100%;
+    }
+    to {
+        width: 0%;
+    }
+}
+
+/* Responsive pour les notifications */
+@media (max-width: 600px) {
+    .notification-container {
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+    
+    .notification {
+        padding: 12px 15px;
+    }
+}
+
 .container {
     background: rgba(255, 255, 255, 0.95);
     border-radius: 20px;
@@ -199,19 +389,23 @@ header h1 {
 }
 
 .weather-details {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 .detail-item {
     background: #f8f9fa;
-    padding: 15px;
+    padding: 12px 8px;
     border-radius: 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     transition: transform 0.3s ease;
+    flex: 1;
+    min-width: 0;
 }
 
 .detail-item:hover {
@@ -392,7 +586,23 @@ header h1 {
     }
 
     .weather-details {
-        grid-template-columns: 1fr;
+        flex-wrap: wrap;
+    }
+    
+    .detail-item {
+        flex: 1 1 calc(50% - 5px);
+        min-width: calc(50% - 5px);
+    }
+}
+
+@media (max-width: 480px) {
+    .weather-details {
+        flex-direction: column;
+    }
+    
+    .detail-item {
+        flex: 1 1 100%;
+        min-width: 100%;
     }
 
     .weather-icon-container {
